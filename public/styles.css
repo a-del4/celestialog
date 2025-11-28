@@ -1,0 +1,481 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    zoom: 0.95;
+}
+
+body {
+    font-family: 'DM Sans', 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #0a0e27 url('./assets/BlueAndPurpleCosmicSky.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: #e4e4e7;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    height: 100vh;
+    gap: 40px;
+    padding: 40px 100px 60px 100px;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+/* Form Section */
+.form-section {
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    position: sticky;
+    top: 40px;
+    height: fit-content;
+}
+
+.form-section h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #f4f4f5;
+    letter-spacing: -0.02em;
+}
+
+.form-section .subtitle {
+    font-size: 0.95;
+    color: #ffffff;
+    margin-bottom: 24px;
+    font-weight: 400;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: #ffffff;
+    letter-spacing: 0.01em;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.6);
+    color: #f4f4f5;
+    font-size: 0.9375rem;
+    font-family: 'DM Sans', 'Manrope', sans-serif;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+/* Make date and time inputs fully clickable */
+.form-group input[type="date"],
+.form-group input[type="time"] {
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    position: relative;
+}
+
+.form-group input[type="date"]::-webkit-calendar-picker-indicator,
+.form-group input[type="time"]::-webkit-calendar-picker-indicator {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    cursor: pointer;
+    opacity: 0;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #6366f1;
+    background: #1e2139;
+}
+
+.form-group textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.form-row {
+    display: flex;
+    gap: 16px;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+.char-count {
+    display: block;
+    text-align: right;
+    margin-top: 6px;
+    font-size: 0.8125rem;
+    color: #71717a;
+}
+
+.save-btn {
+    width: 100%;
+    padding: 13px;
+    background: #6366f1;
+    border: none;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    font-family: 'DM Sans', 'Manrope', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 6px;
+}
+
+.save-btn:hover {
+    background: #5558e3;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+.save-btn:active {
+    transform: translateY(0);
+}
+
+/* Timeline Section */
+.timeline-section {
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.timeline-section h2 {
+    margin-bottom: 24px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #f4f4f5;
+    letter-spacing: -0.02em;
+}
+
+.timeline {
+    max-height: calc(100vh - 160px);
+    overflow-y: auto;
+    padding-right: 12px;
+}
+
+.timeline::-webkit-scrollbar {
+    width: 6px;
+}
+
+.timeline::-webkit-scrollbar-track {
+    background: #1a1d33;
+    border-radius: 10px;
+}
+
+.timeline::-webkit-scrollbar-thumb {
+    background: #27293d;
+    border-radius: 10px;
+}
+
+.timeline::-webkit-scrollbar-thumb:hover {
+    background: #3f3f46;
+}
+
+.timeline-entry {
+    background: rgba(0, 0, 0, 0.6);
+    border-left: 6px solid #6366f1;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    position: relative;
+    transition: all 0.2s ease;
+}
+
+.timeline-entry:hover {
+    background: rgba(0, 0, 0, 0.6);
+    transform: translateX(5px);
+}
+
+.timeline-entry.editing {
+    border-left-color: #a78bfa;
+    background: rgba(0, 0, 0, 0.75);
+}
+
+/* Object Type Colors */
+.timeline-entry[data-type="Asteroid"] {
+    border-left-color: #7dd3fc;
+}
+
+.timeline-entry[data-type="Comet"] {
+    border-left-color: #fb923c;
+}
+
+.timeline-entry[data-type="Galaxy"] {
+    border-left-color: #6366f1;
+}
+
+.timeline-entry[data-type="Moon"] {
+    border-left-color: #cbd5e1;
+}
+
+.timeline-entry[data-type="Planet"] {
+    border-left-color: #89AC46;
+}
+
+.timeline-entry[data-type="Star"] {
+    border-left-color: #fbbf24;
+}
+
+.entry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.entry-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #f4f4f5;
+    display: inline;
+    margin-right: 12px;
+}
+
+.entry-type {
+    display: inline-block;
+    padding: 4px 10px;
+    background: rgba(99, 102, 241, 0.15);
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    border-radius: 6px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #a5b4fc;
+}
+
+.entry-type.type-asteroid {
+    background: rgba(34, 211, 238, 0.3);
+    border-color: rgba(34, 211, 238, 0.3);
+    color: #22d3ee;
+}
+
+.entry-type.type-comet {
+    background: rgba(251, 146, 60, 0.3);
+    border-color: rgba(251, 146, 60, 0.3);
+    color: #fb923c;
+}
+
+.entry-type.type-galaxy {
+    background: rgba(99, 102, 241, 0.3);
+    border-color: rgba(99, 102, 241, 0.3);
+    color: #a5b4fc;
+}
+
+.entry-type.type-moon {
+    background: rgba(203, 213, 225, 0.3);
+    border-color: rgba(203, 213, 225, 0.3);
+    color: #cbd5e1;
+}
+
+.entry-type.type-planet {
+    background: rgba(137, 172, 70, 0.3);
+    border-color: rgba(137, 172, 70, 0.3);
+    color: #D3E671;
+}
+
+.entry-type.type-star {
+    background: rgba(251, 191, 36, 0.3);
+    border-color: rgba(251, 191, 36, 0.3);
+    color: #fbbf24;
+}
+
+.entry-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.edit-btn, .delete-btn, .cancel-btn, .update-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 5px;
+    transition: transform 0.2s;
+}
+
+.edit-btn:hover, .delete-btn:hover, .cancel-btn:hover, .update-btn:hover {
+    transform: scale(1.2);
+}
+
+.edit-btn { color: #ffd700; }
+.delete-btn { color: #ff6b6b; }
+.cancel-btn { color: #95a5a6; }
+.update-btn { color: #00d2ff; }
+
+.entry-notes {
+    margin: 12px 0;
+    line-height: 2;
+    color: #d4d4d8;
+    font-size: 0.9375rem;
+}
+
+.entry-datetime {
+    display: flex;
+    gap: 26px;
+    margin-top: 12px;
+    font-size: 0.875rem;
+    color: #a1a1aa;
+}
+
+.entry-datetime span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Edit Mode */
+.timeline-entry input,
+.timeline-entry select,
+.timeline-entry textarea {
+    width: 100%;
+    padding: 11px 14px;
+    margin: 8px 0;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    background: rgba(15, 23, 42, 0.85);
+    color: #f4f4f5;
+    font-size: 0.9375rem;
+    font-family: 'DM Sans', 'Manrope', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Make date and time inputs in edit mode fully clickable */
+.timeline-entry input[type="date"],
+.timeline-entry input[type="time"] {
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    position: relative;
+}
+
+.timeline-entry input[type="date"]::-webkit-calendar-picker-indicator,
+.timeline-entry input[type="time"]::-webkit-calendar-picker-indicator {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    cursor: pointer;
+    opacity: 0;
+}
+
+.timeline-entry textarea {
+    min-height: 80px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.timeline-entry input:focus,
+.timeline-entry select:focus,
+.timeline-entry textarea:focus {
+    outline: none;
+    border-color: #6366f1;
+    background: rgba(15, 23, 42, 0.95);
+}
+
+/* Edit Mode Buttons */
+.edit-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.edit-actions button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    font-family: 'DM Sans', 'Manrope', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.edit-actions .save-edit-btn {
+    background: #6366f1;
+    color: #ffffff;
+}
+
+.edit-actions .save-edit-btn:hover {
+    background: #5558e3;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+.edit-actions .cancel-edit-btn {
+    background: rgba(255, 255, 255, 0.1);
+    color: #e4e4e7;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.edit-actions .cancel-edit-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-1px);
+}
+
+/* Empty state */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.empty-state p {
+    font-size: 1.2rem;
+    margin-top: 10px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .container {
+        grid-template-columns: 1fr;
+        height: auto;
+        padding: 30px;
+        gap: 30px;
+    }
+    
+    .form-section {
+        position: relative;
+        top: 0;
+    }
+    
+    .timeline {
+        max-height: 600px;
+    }
+}
